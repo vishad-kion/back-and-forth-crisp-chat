@@ -4,20 +4,20 @@ from dotenv import load_dotenv #gets key from .env file
 load_dotenv() #loads key from .env into the environment
 
 
-# creates an object called Client, which is an instance of the OpenAI class that has the SDK tools
+# creates an object called client, which is an instance of the OpenAI class that has the SDK tools
 client = OpenAI() # purpose is to communicate the request with the OpenAI Response API and retrieve response back. it also reads the API key from the environment
 
 MODEL = "gpt-5-nano" #selecting the model this way, easier to change model if you have it assigned to a variable
 
 
 # this is just to model the way I want the AI model to behave. the difference between this and the prompt is that the 
-# model will obey these instructions no matter what the prompt says.
+# model will prioritize these instructions over what the prompt says.
 
 # by my design, I thought it useful to make it such that the model identifies CRISP parts of the prompt
 # if it can't, it prompts the user to fill in the missing CRISP parts of the request; they can deny and move on
 # problem: need chat history - so we add that
 MODEL_INSTRUCTIONS = (
-    "Scan user input and identify Context, Role, Instruction, Specifcation and Post-check (CRISP). "
+    "Scan user input and identify Context, Role, Instruction, Specification and Post-check (CRISP). "
     "If one of those CRISP parts cannot be identified, do not answer. "
     "Don't show CRISP analysis or reasoning. "
     "Ask user to provide missing CRISP parts. "
@@ -27,7 +27,7 @@ MODEL_INSTRUCTIONS = (
 
 print("Hello, what's on your mind today?") #initial greeting outside the loop
 
-history = [] #  created an empty list to serve as a dictionary for chat history
+history = [] #  created an empty list to hold message dictionaries for chat history
 
 
 while True: #start loop to get the multi-turn conversation
