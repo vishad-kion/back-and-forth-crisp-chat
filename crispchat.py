@@ -50,3 +50,6 @@ while True: #start loop to get the multi-turn conversation
     
     # adds who gave the response (the AI model) AND it's response.
     history.append({"role": "assistant", "content": response.output_text }) 
+
+
+    #testing patch pilot github pull request review
