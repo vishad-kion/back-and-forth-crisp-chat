@@ -1,7 +1,7 @@
 from openai import OpenAI
 from dotenv import load_dotenv #gets key from .env file
 
-load_dotenv() #loads key from .env into the environment
+#load_dotenv() #loads key from .env into the environment
 
 
 # creates an object called client, which is an instance of the OpenAI class that has the SDK tools
@@ -50,3 +50,6 @@ while True: #start loop to get the multi-turn conversation
     
     # adds who gave the response (the AI model) AND it's response.
     history.append({"role": "assistant", "content": response.output_text }) 
+
+
+    #testing patch pilot github pull request review
