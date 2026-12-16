@@ -1,7 +1,7 @@
 from openai import OpenAI
 from dotenv import load_dotenv #gets key from .env file
 
-load_dotenv() #loads key from .env into the environment
+#load_dotenv() #loads key from .env into the environment
 
 
 # creates an object called client, which is an instance of the OpenAI class that has the SDK tools
